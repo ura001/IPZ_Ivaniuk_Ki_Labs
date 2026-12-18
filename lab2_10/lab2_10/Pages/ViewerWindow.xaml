@@ -1,0 +1,96 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="600"
+    Loaded="Window_Loaded"
+    MinHeight="480"
+    MinWidth="760"
+    Title="Сповіщення та графіки"
+    Width="860"
+    WindowStartupLocation="CenterOwner"
+    x:Class="lab2_10.ViewerWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource HeaderBarStyle}">
+            <DockPanel>
+                <Button
+                    Click="CloseClick"
+                    Content="Закрити"
+                    DockPanel.Dock="Right"
+                    IsCancel="True"
+                    Style="{StaticResource SecondaryButton}"
+                    x:Name="CloseButton" />
+                <TextBlock FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextBrush}" Text="Сповіщення та графіки" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="24,16,24,0" Orientation="Horizontal">
+            <Button Click="ShowNotificationsClick" Content="Сповіщення" IsEnabled="{Binding IsIdle}" MinWidth="140" Style="{StaticResource SecondaryButton}" x:Name="NotificationsButton" />
+            <Button Click="ShowSchedulesClick" Content="Графіки" IsEnabled="{Binding IsIdle}" MinWidth="140" Style="{StaticResource SecondaryButton}" x:Name="SchedulesButton" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="24,8,24,0">
+            <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+
+            <!--  Сповіщення  -->
+            <Grid Margin="0,10,0,0" Visibility="{Binding ShowNotifications, Converter={StaticResource BoolToVis}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DataGrid ItemsSource="{Binding Notifications}" SelectedItem="{Binding SelectedNotification, Mode=TwoWay}" x:Name="NotificationsGrid">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding CreatedAt}" Header="Дата" Width="140" />
+                        <DataGridTextColumn Binding="{Binding Sender}" Header="Від кого" Width="180" />
+                        <DataGridTextColumn Binding="{Binding Text}" Header="Текст" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Border Grid.Row="1" Margin="0,10,0,0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="Обране сповіщення" />
+                        <TextBlock MinHeight="40" Style="{StaticResource ValueStyle}" Text="{Binding SelectedNotification.Text}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!--  Графіки  -->
+            <Grid Margin="0,10,0,0" Visibility="{Binding ShowSchedules, Converter={StaticResource BoolToVis}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DataGrid ItemsSource="{Binding Schedules}" SelectedItem="{Binding SelectedSchedule, Mode=TwoWay}" x:Name="SchedulesGrid">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding WorkDate}" Header="Дата" Width="110" />
+                        <DataGridTextColumn Binding="{Binding StartTime}" Header="Початок" Width="80" />
+                        <DataGridTextColumn Binding="{Binding EndTime}" Header="Кінець" Width="80" />
+                        <DataGridTextColumn Binding="{Binding Hours}" Header="Годин" Width="70" />
+                        <DataGridTextColumn Binding="{Binding Sender}" Header="Від кого" Width="170" />
+                        <DataGridTextColumn Binding="{Binding Note}" Header="Примітка" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Border Grid.Row="1" Margin="0,10,0,0" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="Примітка до обраного графіка" />
+                        <TextBlock MinHeight="40" Style="{StaticResource ValueStyle}" Text="{Binding SelectedSchedule.Note}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Margin="24,4,24,14">
+            <TextBlock Style="{StaticResource InfoStyle}" Text="{Binding InfoText}" />
+            <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+        </StackPanel>
+    </Grid>
+</Window>

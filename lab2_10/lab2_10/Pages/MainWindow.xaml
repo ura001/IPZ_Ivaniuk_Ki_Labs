@@ -1,0 +1,92 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="620"
+    MinHeight="560"
+    MinWidth="860"
+    Title="Система обліку робочого часу працівників підприємства"
+    Width="900"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab2_10.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource HeaderBarStyle}">
+            <DockPanel>
+                <Button
+                    Click="LogoutClick"
+                    Content="Вийти"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource SecondaryButton}"
+                    x:Name="LogoutButton" />
+                <TextBlock
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="{StaticResource TextBrush}"
+                    VerticalAlignment="Center"
+                    x:Name="HelloText" />
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="300" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Система контролю часу  -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource TitleStyle}" Text="Контроль робочого часу" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource MutedStyle}"
+                        Text="{Binding StatusText}"
+                        x:Name="StatusTextBlock" />
+                    <TextBlock Style="{StaticResource TimerDisplayStyle}" Text="{Binding ElapsedText}" x:Name="ElapsedTextBlock" />
+                    <ProgressBar IsIndeterminate="True" Margin="40,0,40,10" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+
+                    <StackPanel HorizontalAlignment="Center" Margin="0,8,0,10" Orientation="Horizontal">
+                        <Button
+                            Click="StartClick"
+                            Content="Почати"
+                            IsEnabled="{Binding IsIdle}"
+                            MinWidth="150"
+                            x:Name="StartButton" />
+                        <Button
+                            Click="StopClick"
+                            Content="Завершити"
+                            IsEnabled="{Binding IsIdle}"
+                            MinWidth="150"
+                            Style="{StaticResource StopButton}"
+                            x:Name="StopButton" />
+                    </StackPanel>
+
+                    <TextBlock HorizontalAlignment="Center" Style="{StaticResource InfoStyle}" Text="{Binding ResultText}" />
+                    <TextBlock HorizontalAlignment="Center" Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+                </StackPanel>
+            </Border>
+
+            <!--  Меню розділів  -->
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource TitleStyle}" Text="Розділи" />
+                    <Button Click="OpenViewerClick" Content="Сповіщення та графіки" Margin="0,4,0,8" x:Name="ViewerButton" />
+                    <Button Click="OpenSendNotificationClick" Content="Надіслати сповіщення" Margin="0,4,0,8" Style="{StaticResource SecondaryButton}" x:Name="SendNotificationButton" />
+                    <Button Click="OpenSendScheduleClick" Content="Надіслати графік" Margin="0,4,0,8" Style="{StaticResource SecondaryButton}" x:Name="SendScheduleButton" />
+                    <Button Click="OpenSuccessfulClick" Content="Успішні працівники" Margin="0,4,0,8" Style="{StaticResource SecondaryButton}" x:Name="SuccessfulButton" />
+                    <TextBlock Margin="0,14,0,0" Style="{StaticResource MutedStyle}"
+                               Text="Норма: 160 годин за 30 днів. Хто її виконав, потрапляє до списку успішних." />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

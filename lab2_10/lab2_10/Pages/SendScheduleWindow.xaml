@@ -1,0 +1,62 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="640"
+    ResizeMode="NoResize"
+    Title="Надіслати графік"
+    Width="480"
+    WindowStartupLocation="CenterOwner"
+    x:Class="lab2_10.SendScheduleWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="../styles.xaml" />
+    </Window.Resources>
+    <Grid>
+        <Border Margin="24" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TitleStyle}" Text="Новий робочий графік" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Працівник (логін)" />
+                <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Employee, UpdateSourceTrigger=PropertyChanged}" x:Name="EmployeeTextBox" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Дата (РРРР-ММ-ДД)" />
+                <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Date, UpdateSourceTrigger=PropertyChanged}" x:Name="DateTextBox" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="Початок (ГГ:ХХ)" />
+                        <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Start, UpdateSourceTrigger=PropertyChanged}" x:Name="StartTextBox" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="Кінець (ГГ:ХХ)" />
+                        <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding End, UpdateSourceTrigger=PropertyChanged}" x:Name="EndTextBox" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Примітка (необов'язково)" />
+                <TextBox IsEnabled="{Binding IsIdle}" Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" x:Name="NoteTextBox" />
+
+                <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Button
+                        Click="CancelClick"
+                        Content="Скасувати"
+                        IsCancel="True"
+                        IsEnabled="{Binding IsIdle}"
+                        Style="{StaticResource SecondaryButton}" />
+                    <Button
+                        Click="SendClick"
+                        Content="Надіслати"
+                        IsEnabled="{Binding IsIdle}"
+                        x:Name="SendButton" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
